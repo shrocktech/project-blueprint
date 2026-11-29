@@ -10,7 +10,7 @@ Start sessions at the repository root and verify active instruction sources. Cor
 - Review the diff and run `git diff --check` (or `git diff --cached --check`).
 - Verify all relative Markdown links in both this repository and a copied `template/` directory.
 - Update affected README graphics in the same issue as workflow changes.
-- For skill edits, validate frontmatter and relevant references; verify that target-project filenames are not incorrectly resolved relative to the installed skill.
+- For skill edits, validate frontmatter and relevant references, and scan changed skills with SkillSpector under `template/standards/security.md`; verify that target-project filenames are not incorrectly resolved relative to the installed skill.
 - For label-helper edits, preview with `pwsh -File scripts/setup-labels.ps1 -Repo OWNER/REPO -WhatIf` or `bash scripts/setup-labels.sh OWNER/REPO --dry-run` (requires jq). Resolve the target repository from the checkout, validate the helper, and verify authorized GitHub changes.
 
 ## Working rules

@@ -15,6 +15,7 @@ Light checks apply from setup; the full set switches on at `DEVELOPMENT: securit
 | --- | --- | --- |
 | [Secret scanning](#secret-scanning) (Betterleaks) and [secret storage](#local-development-secrets) | Required at setup, every commit and integration; encryption applies when selected | Required at every commit and integration |
 | [Production authorization](git-workflow.md#authorization) | Always | Always |
+| [External skill scanning](#external-skill-scanning) (SkillSpector) | Before each external skill install or update | Before each external skill install or update |
 | [Trivy](#dependency-and-configuration-scanning) | Not yet installed | Install, run before each integration, weekly thereafter |
 | [ZAP](#application-and-api-security-testing) for web applications and HTTP APIs | Plan scope; not yet installed | Install and verify; affected integrations, every production candidate, weekly test-environment scan |
 | [Delegated code review](git-workflow.md#delegated-code-review) (Open Code Review) | Agent's own review of the candidate | Applicable integration changes and every production promotion; exclusions follow the linked workflow |
@@ -118,6 +119,15 @@ Apply from `build` to every form, API endpoint, query string, upload and webhook
 - **Bots and abuse:** rate-limit public and authentication forms under [abuse prevention](#security-review). Where the project uses Cloudflare, protect public forms and every authentication form with [Turnstile](https://developers.cloudflare.com/turnstile/) and verify each token server-side before processing the request; a widget without server verification protects nothing. Use Cloudflare's bot and firewall rules within the plan the project already has. Other projects use an equivalent challenge, or a honeypot with rate limits. Keep challenge keys in secret storage and use the provider's test keys in development and automated tests.
 - **WordPress:** use nonces, capability checks and the core sanitize, validate and escape functions under the [WordPress skills](project.md#wordpress-skills).
 - **Verify:** for each form, test that a valid submission succeeds and that forged, oversized, malformed and script-bearing submissions are rejected server-side. Confirm with [ZAP](#application-and-api-security-testing) from `security` onward.
+
+## External skill scanning
+
+Before installing or updating any external agent skill, plugin or bundled MCP server, scan the exact files that will be installed with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) at its latest release, installed through current upstream instructions. Use its offline static mode (`--no-llm`) unless the owner has configured a model provider for it; no paid service is required.
+
+- Scan the whole bundle, including scripts, references and assets, not only `SKILL.md`.
+- Do not decide by the score alone. Review every critical and high finding against the source: most are word matches in documentation or ordinary code. Check what scripts read, write and send, and to which destinations, against the skill's stated purpose.
+- Do not install, or remove if already installed, a skill whose finding shows hidden behavior, credential or file access beyond its purpose, or data sent to an undisclosed destination; report it to the owner. Install only the parts of a bundle the project selected.
+- Record the skill version, scan command, result and the disposition of each critical or high finding in `AGENTS.md` or linked private docs. A clean scan is not proof of safety.
 
 ## Credential storage
 
