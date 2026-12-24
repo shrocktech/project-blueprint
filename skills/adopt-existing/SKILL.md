@@ -18,6 +18,7 @@ Follow the target's `standards/updates.md` weekly Blueprint checks and configure
 ## Inspect and preserve
 
 - Inventory instructions, branches, PRs, active worktrees, uncommitted work, architecture, dependencies, components, integrations, data, environments, deployment triggers, and available checks. Record what exists before changing it.
+- Run the build review in the target's `standards/project.md` on first adoption, and on a refresh when the project records none. Post its verdict in the adoption issue before layout migration. It reports and files proposals; it does not change application code.
 - Conduct the initial setup interview in the target's `standards/project.md`; routine refreshes ask only about unresolved choices or proposed changes before configuration. Reuse established decisions, preserve existing setup, and record answers without repeating routine approvals.
 - Establish the current lifecycle position under `standards/phases.md` from existing decisions and evidence; ask only if unclear. When the recorded position is not one of its stops, record the stop that matches the project's actual state. Do not reset an existing project to planning or treat a production deployment as proof of the final `PRODUCTION` phase. Record its active plan in `AGENTS.md`.
 - Keep established CSS/component/icon frameworks and functioning custom code. Generic defaults fill gaps; they do not justify introducing a different framework or rebuilding features.

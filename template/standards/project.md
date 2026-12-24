@@ -54,7 +54,7 @@ Record tool versions, locations and verification results for the current [checks
 3. Establish the private index and applicable public/admin sources, destinations, builds and access under [documentation.md](documentation.md). Verify links and delivery.
 4. Follow [security setup](security.md) for project-root secrets, encryption, scanning, phase-appropriate recovery, synthetic data and private reporting. Record jurisdictions and assess [notices](legal.md) before collecting personal data. Inventory existing [offers](offering.md), policies and customer-facing pages.
 5. Configure and verify [maintenance](updates.md) for Blueprint, dependencies, advisories and hosts at the applicable phase. Record package rationale, schedules, actual run evidence and coverage.
-6. Verify [Graphify](#graphify), applicable [WordPress skills](#wordpress-skills), [modern web guidance](#modern-web-guidance), public-site [search skills](offering.md#search-visibility) and [product references](packages.md#current-product-references). Record Blueprint revision, exceptions and verified skill discovery or readable checkout in `AGENTS.md`.
+6. Verify [Graphify](#graphify), applicable [WordPress skills](#wordpress-skills), [modern web guidance](#modern-web-guidance), the [build review](#build-review) of an existing application, public-site [search skills](offering.md#search-visibility) and [product references](packages.md#current-product-references). Record Blueprint revision, exceptions and verified skill discovery or readable checkout in `AGENTS.md`.
 
 ## WordPress skills
 
@@ -88,6 +88,19 @@ Playwright is required for projects with a web-facing UI. Install and verify it 
 ## Modern web guidance
 
 Projects with a web-facing UI require Google Chrome's official [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) skill so agents use current web platform features, best practices and Baseline compatibility data rather than model memory. Install it project-scoped through the active agent's supported mechanism, following current upstream instructions, and keep it on the latest version with automatic updates where supported. Set `DISABLE_TELEMETRY=1` where it runs. Verify discovery and record the installed location in `AGENTS.md`. Consult it when writing or reviewing HTML, CSS, JavaScript or browser APIs; the project's browser support targets, [design guide](../design/README.md) and conventions remain authoritative. Its `chrome-extensions` skill applies only to browser-extension projects.
+
+## Build review
+
+Every existing application gets one read-only build review when Blueprint is first adopted, whatever its size, so structural problems are known before more work is built on them. An adopted project that records no review runs one at its next Blueprint update; the owner may request another at any time. The review reports and proposes; it changes no application code.
+
+Use shadcn's [improve](https://github.com/shadcn/improve) skill under its [MIT license](https://github.com/shadcn/improve/blob/main/LICENSE.md). After the [skill scan](security.md#external-skill-scanning), install its `skills/improve/` folder with `references/` project-scoped through the active agent's supported mechanism, verify discovery, and record the upstream commit and location in `AGENTS.md`. Keep it current under [updates.md](updates.md). Project `AGENTS.md` and these guides remain authoritative.
+
+- Run its audit only: `quick` effort for a small application, the default otherwise. Read `AGENTS.md`, `standards/`, `design/README.md` and the open issues first. Do not write its `plans/` folder or use its `execute`, `reconcile` or `--issues` modes; issues, labels and branches follow [git-workflow.md](git-workflow.md).
+- Judge structure first: one clear place for each kind of file under the [repository layout](#repository-layout), module boundaries, duplicated logic, oversized files and functions, dead code, and whether one command verifies the application. For a UI, apply the [design checks](../design/README.md#design-checks): one CSS framework, one icon set, and shared buttons and controls used consistently. Then cover correctness, tests, dependencies and documentation that no longer matches the code.
+- Open the report with one verdict and its reason: `adopt as is`, `adopt and clean up`, or `rebuild recommended`. A rebuild or stack replacement is a proposal that needs explicit owner approval; adoption continues to preserve the existing application meanwhile.
+- Confirm each finding in the source before reporting it, with file and line evidence, and state what was not reviewed. Never reproduce secret values. Security findings follow the privacy rules in [security review](security.md#security-review).
+- Skip findings an open issue already covers and link that issue. File the rest as separate `BACKLOG` issues under [brief notes and proposals](git-workflow.md#brief-notes-and-proposals), each with evidence, acceptance criteria, what must land first, and whether it needs an owner decision or access the agent lacks. Report safety or correctness blockers as blockers, not optional items.
+- Record the review date, reviewed commit, verdict and issue links in `AGENTS.md`.
 
 ## Graphify
 
