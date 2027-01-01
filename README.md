@@ -30,6 +30,7 @@ The board and matching issue labels follow `BACKLOG → TO DO → IN PROGRESS �
 Work that cannot continue stays `IN PROGRESS` with `stuck`. Comment when a blocker is resolved; the agent verifies it before resuming. During interviews, it immediately records each answer and leaves resolved issues labeled only `IN PROGRESS`, visibly ready to resume. Unresolved blockers keep `stuck`.
 
 Before closing, the agent resolves every comment, posts results, and checks for missed input under the [completion checks](template/standards/git-workflow.md#isolation-branches-and-delivery).
+After integration and closure, agents follow the [Windows cleanup instructions](template/standards/git-workflow.md#temporary-git-checkouts-on-windows) for temporary Git checkouts.
 
 Routine work uses [verified direct integration](template/standards/git-workflow.md#isolation-branches-and-delivery), respecting existing protections without adding mandatory pull requests or extra reviewers.
 

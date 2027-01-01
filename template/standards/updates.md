@@ -50,6 +50,8 @@ Maintenance reporting includes monitor state (`verified`, `unverified`, `degrade
 
 ## Storage and cleanup
 
+For temporary Git checkouts on Windows, follow the [worktree and standalone clone cleanup steps](git-workflow.md#temporary-git-checkouts-on-windows). Never expire a checkout solely by age.
+
 **Audit at setup or adoption.** Existing projects without a recorded audit run one on their next Blueprint update. Start read-only. Inventory storage used by builds, deployments, scans, tests and scheduled tasks on each applicable host and runner. Record paths or resource IDs, ownership, current use, growth, limits, cleanup mechanisms and gaps in private maintenance notes. Check shared builders and provider limits separately. Record inaccessible areas and who can verify them. Revisit when workloads change. Follow the [update policy](#update-policy) for changes to maintenance authority.
 
 **Every operation owns its cleanup.** Isolate scratch space and track resources created by each run. Use a finalizer on success, error and cancellation. Preserve the original outcome and report cleanup failures separately. After a crash, reconcile abandoned resources at the next run or weekly check. Make retries safe. Confirm ownership, expiry and inactivity immediately before removal. Within approved scope, run routine cleanup without asking each time.

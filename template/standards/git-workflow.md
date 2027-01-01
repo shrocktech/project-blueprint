@@ -92,6 +92,8 @@ git fetch origin
 git worktree add ../worktrees/issue-<number> -b issue-<number> origin/develop
 ```
 
+On Windows, prefer a linked worktree in a unique directory under the user’s temporary folder when an appropriate local repository exists. Substitute its absolute path in the example above. Record the owning repository, resolved path, parent and starting commit in private task notes for [checkout cleanup](#temporary-git-checkouts-on-windows). Keep generated test files outside the checkout when practical.
+
 An existing isolated checkout/sandbox dedicated to this issue on its own branch satisfies the requirement; do not create redundant worktrees. Record the branch and location, verify ownership, and do all edits/tests/commits there. Never overwrite, stash, reset, or delete another agent's work. Dependabot's isolated PR branches are covered by [updates.md](updates.md); agent repairs still require owned isolation.
 
 Before parallel work, record task boundaries, dependencies, and ownership in the issues. Coordinate overlapping changes; give shared schemas/migrations, interfaces, dependency manifests, and lockfiles one owner at a time. Other agents continue independent work; record handoffs before another agent edits the shared area.
@@ -112,6 +114,14 @@ Before completing:
 After verified integration and closure, remove your clean, completed worktree and its local and remote issue branches. Verify branch tips and merged PRs or equivalent integrated commits, including squash merges, before deletion; preserve unmerged changes, active or shared worktrees, default/integration branches, and any branch with a recorded continuing purpose. Inspect other stale branches and worktrees at task boundaries; remove only those verified integrated and safe to clean up, coordinating ownership before touching another agent's workspace. Prune stale references. Record justified exceptions and revisit them when their purpose ends.
 
 See [experimental multi-agent mode](optional-tools.md#experimental-multi-agent-mode) for disposable evaluation of a shared preview and broker-managed branches.
+
+### Temporary Git checkouts on Windows
+
+After verified integration and closure, clean up only temporary checkouts created for this task. Preserve blocked work for handoff. Apply the branch checks above separately.
+
+1. **Verify ownership and contents.** From outside the checkout, match its resolved absolute path, parent and repository to the recorded locations. Stop on unexpected links or junctions. Use `git -C <absolute-worktree-path>` with `worktree list --porcelain`, `status --porcelain --untracked-files=all --ignored`, `stash list` and `branch -avv`. Account for detached commits, unpublished work, active users and dependent worktrees. If a check fails or ownership is uncertain, preserve the checkout and report the path and reason.
+2. **Linked worktree.** Run `git -C <owning-repository> worktree remove <absolute-worktree-path>` without force. Verify both that the directory is gone and that `git -C <owning-repository> worktree list --porcelain` no longer lists it. If removal fails, inspect the cause and preserve unresolved work.
+3. **Standalone clone.** A hidden Git directory and read-only objects can interrupt recursive deletion. For a verified disposable clone, send only that exact folder to the Windows Recycle Bin. Verify that the original path is gone and that the bin contains a recoverable entry with the matching original location. If recycling is unavailable, leave the clone in place and report it. Never empty the bin, force deletion or weaken safety settings to finish cleanup.
 
 ## Delegated code review
 
