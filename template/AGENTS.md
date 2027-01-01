@@ -41,6 +41,8 @@ Use actual scripts/CI. Run applicable commands before marking them verified; ide
 
 ## Always apply
 
+- Clean up temporary resources created by your work, including on failure. Build cleanup into recurring jobs and fix repeated accumulation at its source. Follow [storage and cleanup](standards/updates.md#storage-and-cleanup) for retention, interruption recovery and protected resources.
+
 - Record skipped, blocked or unverified checks, their impact and the next action. Claim only coverage supported by evidence.
 - Load enabled Task Observer for substantial tasks, resumptions and related feedback or reviews under its [activation rules](standards/optional-tools.md#task-observer).
 - Claim an issue and use an owned checkout. Follow [delivery and closure](standards/git-workflow.md#isolation-branches-and-delivery), [live queue refresh](standards/git-workflow.md#issue-first-and-live-queue) and [authorization](standards/git-workflow.md#authorization).

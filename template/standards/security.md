@@ -75,6 +75,8 @@ Secret scanning is required infrastructure. Use [Betterleaks](https://github.com
 
 ## Dependency and configuration scanning
 
+Apply [storage and cleanup](updates.md#storage-and-cleanup) to scheduled and manual scans. Track the exact image reference and digest acquired for the scan. Release only scan-owned temporary references, even when scanning fails. Preserve pre-existing and shared images, required reports and scan exit status. Bound scanner caches without compromising database freshness.
+
 [Trivy](https://github.com/aquasecurity/trivy) is required security tooling for adopting projects from `DEVELOPMENT: security` onward under [checks by phase](#checks-by-phase). Use it for supported dependency vulnerabilities, infrastructure misconfigurations, and shipped container images; Betterleaks remains the required secret scanner. Follow current [installation](https://trivy.dev/docs/latest/getting-started/installation/) and [scan coverage](https://trivy.dev/docs/latest/coverage/) documentation.
 
 - When entering `security`, inspect current [upstream security advisories](https://github.com/aquasecurity/trivy/security/advisories), install a verified official release using upstream [signature/checksum verification](https://trivy.dev/docs/latest/getting-started/signature-verification/), and record its version, source, configuration, commands, and coverage in private project docs. Use the latest releases of CI actions, scanner containers and the CLI, and keep them current under [updates.md](updates.md).
