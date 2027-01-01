@@ -167,7 +167,7 @@ Agents verify changes under [delivery rules](template/standards/git-workflow.md#
 
 ## Maintenance and credentials
 
-[Setup](template/standards/project.md#setup-interview) verifies weekly Blueprint checks, configures the [daily updater](template/standards/updates.md#periodic-blueprint-maintenance), and records weekly NVD/OSV checks, Trivy rescans, bounded ZAP test-environment scans and dependency updates. [VM maintenance](template/standards/updates.md#weekly-vm-maintenance) defaults to late Saturday in the recorded timezone, with agreed restart/reboot scope and recovery checks. Shared VMs have one host job. Each check records its own result; failed or missing runs are reported, not counted as clean. An update proposal needs a verified agent handoff and application checks before integration; active-session-only completion is recorded explicitly.
+[Setup](template/standards/project.md#setup-interview) verifies weekly Blueprint checks, configures the [daily updater](template/standards/updates.md#periodic-blueprint-maintenance), and records weekly NVD/OSV checks, Trivy rescans, bounded ZAP test-environment scans and dependency updates. [VM maintenance](template/standards/updates.md#weekly-vm-maintenance) defaults to late Saturday in the recorded timezone, with agreed restart/reboot scope and recovery checks. Shared VMs have one host job. Audit [storage and cleanup](template/standards/updates.md#storage-and-cleanup) at adoption or the first update without a recorded audit. Check capacity and cleanup results weekly. Each check records its own result; failed or missing runs are reported, not counted as clean. An update proposal needs a verified agent handoff and application checks before integration; active-session-only completion is recorded explicitly.
 
 ```mermaid
 flowchart TD
@@ -175,7 +175,7 @@ flowchart TD
     B --> C[Weekly maintenance window]
     B --> D[Daily Blueprint updater]
     C --> E[Blueprint, NVD / OSV, Trivy, test-environment ZAP and dependencies]
-    C --> F[One job per VM: OS updates and authorized restarts]
+    C --> F[One job per VM: storage checks, cleanup, OS updates and authorized restarts]
     D --> G[Issue and safe candidate PR: agent verifies and integrates]
     E --> H[Triage findings and verify fixes]
     F --> I[Verify services and scheduler after restart]

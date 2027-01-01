@@ -33,6 +33,8 @@ Run a private beta during `LAUNCH: prepare` only when the project wants invited-
 
 ## Go live and verify
 
+Record the active and previous known-good release identifiers and verify rollback assets before [deployment cleanup](updates.md#storage-and-cleanup). Clean up staging files on failed attempts while preserving recovery material. Retire superseded artifacts only after verifying the deployed application's health and rollback path.
+
 Deploy or verify the authorized candidate on `main`, open the approved customer access, and remove beta status. Publish matching customer docs and applicable policies from `docs/public/`, administrator docs from `docs/admin/` when applicable, and changelog. For a public site, confirm the live sitemap under [search visibility](offering.md#search-visibility). Verify critical live journeys and documentation links, including denial of unauthorized admin access. Keep internal docs private. Record the deployed version, documentation destinations, checks, and blockers in the launch issue before closing it. Lifecycle progression follows [phases.md](phases.md).
 
 ## After launch
